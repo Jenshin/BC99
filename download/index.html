@@ -1,75 +1,57 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>遊戲入口與下載</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: #07182c;
-      color: #fff;
-      font-family: Arial, "Microsoft JhengHei", sans-serif;
-    }
-
-    main {
-      width: 100%;
-      max-width: 460px;
-      padding: 36px 24px;
-      background: #102640;
-      border: 1px solid #29415d;
-      border-radius: 20px;
-      text-align: center;
-    }
-
-    h1 { margin: 0 0 12px; font-size: 28px; }
-    p { color: #c0cddd; line-height: 1.7; }
-
-    .button {
-      display: block;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 10px;
-      background: #e4bd68;
-      color: #172235;
-      font-size: 17px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .button:hover { background: #f2ce81; }
-
-    .home {
-      display: inline-block;
-      margin-top: 28px;
-      color: #c0cddd;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09121d">
+<meta name="description" content="萬寶龍遊戲下載中心，選擇 ATG、T9、BNG、CG 下載入口。">
+<title>遊戲下載中心｜萬寶龍</title>
+<style>
+:root{color-scheme:dark;--bg:#09121d;--panel:#101d2c;--line:#ffffff14;--gold:#e8c68a;--text:#f2f4f8;--muted:#a6b2c3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Microsoft JhengHei",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.wrap{max-width:1180px;margin:auto;padding:0 32px}
+header{border-bottom:1px solid var(--line);background:#09121de8}
+.nav{height:88px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.brand{display:flex;gap:13px;align-items:center}.brand-mark{width:41px;height:41px;border:1px solid #e8c68a80;display:grid;place-items:center;color:var(--gold);font:italic 24px Georgia;transform:rotate(-5deg);border-radius:10px}.brand strong{font-size:19px;letter-spacing:3px;display:block}.brand small{font-size:10px;letter-spacing:3px;color:var(--gold);display:block}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14px}.nav-links .selected{color:var(--gold)}.home{color:#bac4d2}.home:hover{color:white}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 50%,#21415b55,transparent 54%),linear-gradient(125deg,#0c1724,#09121d)}
+.hero-inner{min-height:386px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-top:48px;padding-bottom:55px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600}.eyebrow:before{content:"";width:27px;height:1px;background:var(--gold)}
+h1{font-size:clamp(36px,4.3vw,58px);line-height:1.22;letter-spacing:2px;margin:22px 0 18px;font-weight:700}h1 span{color:var(--gold)}.intro{font-size:16px;line-height:1.9;color:var(--muted);max-width:470px;margin:0}.hero-tag{margin-top:27px;display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#c5ced9}.hero-tag svg{color:var(--gold)}
+.art{height:270px;position:relative;display:grid;place-items:center;isolation:isolate}.orbit{position:absolute;width:280px;height:280px;border:1px solid #d4b47826;border-radius:50%;transform:rotateX(53deg) rotate(-24deg)}.orbit.two{width:360px;height:360px;transform:rotateX(48deg) rotate(27deg);border-color:#d4b47814}.art:before{content:"";position:absolute;width:200px;height:200px;background:#668bad20;filter:blur(45px);border-radius:50%}
+.app-tile{width:164px;height:180px;background:linear-gradient(145deg,#29425b,#122437 70%);border:1px solid #7694b85c;border-radius:31px;box-shadow:22px 28px 65px #0007,inset 0 1px #ffffff40;transform:rotate(-12deg);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}.app-tile svg{width:64px;height:64px;color:var(--gold)}.app-tile span{font-size:12px;letter-spacing:4px;margin-top:17px;color:#e0c494}
+.mini-tile{position:absolute;right:15%;bottom:22px;width:76px;height:76px;background:linear-gradient(135deg,#f0d49b,#a77f42);border:1px solid #fae6bc;border-radius:21px;display:grid;place-items:center;transform:rotate(13deg);box-shadow:0 12px 30px #0006}.mini-tile svg{width:34px;height:34px;color:#263443}
+main{padding-top:43px;padding-bottom:64px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:23px}.section-heading h2{font-size:24px;margin:0 0 5px;letter-spacing:1px}.section-heading p{font-size:14px;margin:0;color:var(--muted)}.count{font-size:12px;color:#aeb9c8;border:1px solid var(--line);padding:5px 12px;border-radius:30px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{--accent:#e6c58b;background:linear-gradient(155deg,#142334,#0e1a28);border:1px solid #ffffff16;border-radius:16px;padding:25px 22px 22px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}.card:before{content:"";position:absolute;width:140px;height:140px;right:-65px;top:-60px;border:1px solid #ffffff08;border-radius:50%;box-shadow:0 0 0 24px #ffffff02,0 0 0 48px #ffffff02}.card:hover{transform:translateY(-5px);border-color:#e8c68a65}.card.t9{--accent:#93baff}.card.bng{--accent:#a6d9c0}.card.cg{--accent:#c2adf1}
+.card-logo{width:74px;height:74px;display:grid;place-items:center;border-radius:19px;border:1px solid #ffffff18;background:#ffffff05;font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-1px;position:relative}
+.card h3{font-size:23px;margin:24px 0 3px;letter-spacing:1px}.card .caption{font-size:13px;color:var(--muted);margin:0 0 22px}.source{display:flex;align-items:center;gap:7px;color:#aebbc9;font-size:12px;padding-top:17px;border-top:1px solid var(--line);margin-bottom:18px}.source svg{width:15px;height:15px;flex-shrink:0}.download{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:8px;background:var(--gold);color:#17212e;font-weight:700;font-size:14px;transition:background .2s}.download:hover{background:#f5dca9}.download svg{width:17px;height:17px}
+.guide{margin-top:30px;display:grid;grid-template-columns:1fr 2fr;gap:28px;padding:27px 30px;border:1px solid var(--line);border-radius:14px;background:#ffffff02}.guide h2{font-size:18px;margin:0 0 6px}.guide p{font-size:13px;color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step-label{font-size:10px;color:var(--gold);letter-spacing:2px}.steps h3{font-size:14px;margin:5px 0}.steps p{font-size:12px;line-height:1.8}
+details{border-bottom:1px solid var(--line);margin-top:18px;padding:10px 0 15px}summary{cursor:pointer;color:#c9d2de;font-size:14px;padding:4px 0}details p{font-size:14px;color:var(--muted);margin:12px 0;max-width:850px}
+footer{border-top:1px solid var(--line);padding:25px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:#8090a5}.footer-brand{letter-spacing:2px;color:#b6c2d0}.icon-defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(min-width:1500px){.hero-inner{min-height:420px}}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.guide{grid-template-columns:1fr}.hero-inner{grid-template-columns:1.3fr 1fr}.mini-tile{right:0}.orbit.two{width:280px;height:280px}.card{padding:25px}.card-logo{float:right}.card h3{margin-top:8px}.card .caption{margin-bottom:30px}}
+@media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}.nav{height:74px}.brand strong{font-size:16px}.brand small{font-size:8px}.nav-links{gap:15px;font-size:12px}.nav-links .selected{display:none}.hero-inner{grid-template-columns:1fr;min-height:0;gap:0;padding-top:40px;padding-bottom:35px}.art{display:none}h1{font-size:39px}.intro{font-size:15px}.hero-tag{margin-top:22px}.section-heading{align-items:start}.section-heading h2{font-size:21px}.section-heading p{font-size:13px;max-width:230px}.count{font-size:11px;padding:4px 9px}.cards{gap:12px}.card{padding:18px 15px;border-radius:12px}.card-logo{float:none;width:54px;height:54px;font-size:21px;border-radius:13px}.card h3{margin-top:18px;font-size:21px}.card .caption{font-size:12px;margin-bottom:17px}.source{font-size:11px;gap:5px}.download{font-size:13px;gap:6px}.guide{padding:22px;gap:21px}.steps{grid-template-columns:1fr;gap:17px}.steps h3{margin:3px 0}.footer-inner{align-items:start;flex-direction:column;gap:8px}main{padding-top:30px;padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.download{transition:none}.card:hover{transform:none}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>遊戲入口與下載</h1>
-    <p>選擇直接進入遊戲，或下載適合你裝置的版本。</p>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3V7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="game" viewBox="0 0 64 64"><path d="M21 21h22c7 0 11 7 14 21 2 10-5 13-11 5l-5-5H23l-5 5C12 55 5 52 7 42c3-14 7-21 14-21Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 28v12m-6-6h12M40 30h1m6 7h1" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M32 21v-6h7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
 
-    <a class="button" href="你的遊戲網址">
-      直接進入遊戲
-    </a>
 
-    <a class="button" href="你的Android下載網址">
-      Android 下載
-    </a>
+<main class="wrap" id="games"><div class="section-heading"><div><h2>選擇你的遊戲</h2><p>點擊下方入口，開啟對應的下載頁面。</p></div><span class="count">4 個下載入口</span></div>
+<div class="cards">
+<article class="card"><div class="card-logo" aria-hidden="true">ATG</div><h3>ATG</h3><p class="caption">遊戲下載專區</p><div class="source"><svg aria-hidden="true"><use href="#folder"/></svg>Google Drive 資料夾</div><a class="download" href="https://drive.google.com/drive/folders/1yef1Tw9GItmRnN0DxYHiRApqgPtswRQH" target="_blank" rel="noopener noreferrer" aria-label="前往 ATG 下載頁（另開分頁）"><svg aria-hidden="true"><use href="#download"/></svg>前往下載</a></article>
+<article class="card t9"><div class="card-logo" aria-hidden="true">T9</div><h3>T9</h3><p class="caption">遊戲下載專區</p><div class="source"><svg aria-hidden="true"><use href="#folder"/></svg>Google Drive 資料夾</div><a class="download" href="https://drive.google.com/drive/folders/1EiUZVY1QwgTNfxQ4UXSgl9HfkNxjwnu4" target="_blank" rel="noopener noreferrer" aria-label="前往 T9 下載頁（另開分頁）"><svg aria-hidden="true"><use href="#download"/></svg>前往下載</a></article>
+<article class="card bng"><div class="card-logo" aria-hidden="true">BNG</div><h3>BNG</h3><p class="caption">遊戲下載專區</p><div class="source"><svg aria-hidden="true"><use href="#folder"/></svg>Google Drive 資料夾</div><a class="download" href="https://drive.google.com/drive/folders/1xLavnft6oLdHglh-WT6ijNlOS56TpARg" target="_blank" rel="noopener noreferrer" aria-label="前往 BNG 下載頁（另開分頁）"><svg aria-hidden="true"><use href="#download"/></svg>前往下載</a></article>
+<article class="card cg"><div class="card-logo" aria-hidden="true">CG</div><h3>CG</h3><p class="caption">遊戲下載專區</p><div class="source"><svg aria-hidden="true"><use href="#folder"/></svg>遊戲下載網站</div><a class="download" href="https://filesys.cg11systems.com/" target="_blank" rel="noopener noreferrer" aria-label="前往 CG 下載頁（另開分頁）"><svg aria-hidden="true"><use href="#download"/></svg>前往下載</a></article>
+</div>
 
-    <a class="button" href="你的iOS下載網址">
-      iOS 下載
-    </a>
 
-    <a class="home" href="/">返回首頁</a>
-  </main>
-</body>
-</html>
+
+</main>
+
+</body></html>
